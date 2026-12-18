@@ -36,13 +36,17 @@ class AchievementBadge extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              Text(
-                achievement.title,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.labelMedium
-                    ?.copyWith(color: isUnlocked ? null : colors.outline),
+              // Flexible: if the user has a huge system font, the text
+              // shrinks into the free space instead of overflowing.
+              Flexible(
+                child: Text(
+                  achievement.title,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.labelMedium
+                      ?.copyWith(color: isUnlocked ? null : colors.outline),
+                ),
               ),
             ],
           ),

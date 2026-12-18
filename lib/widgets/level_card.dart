@@ -10,14 +10,14 @@ class LevelCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final progress = context.watch<ProgressProvider>();
-    final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [colors.primary, colors.tertiary],
+          // Fixed dark colors, so the white text is readable in both themes.
+          colors: [Colors.indigo, Colors.purple.shade700],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -31,7 +31,7 @@ class LevelCard extends StatelessWidget {
             child: Text(
               '${progress.level}',
               style: textTheme.titleLarge?.copyWith(
-                color: colors.primary,
+                color: Colors.indigo,
                 fontWeight: FontWeight.bold,
               ),
             ),

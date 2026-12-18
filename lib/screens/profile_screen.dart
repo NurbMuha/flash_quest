@@ -156,7 +156,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
             // Responsive: more columns on wider screens automatically.
             maxCrossAxisExtent: 120,
-            childAspectRatio: 0.85,
+            // Fixed tile height: tall enough for the icon + 2 lines of text.
+            mainAxisExtent: 136,
           ),
           itemBuilder: (context, index) {
             final achievement = allAchievements[index];

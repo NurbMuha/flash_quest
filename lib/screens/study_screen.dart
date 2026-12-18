@@ -71,6 +71,9 @@ class _StudyScreenState extends State<StudyScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
+        duration: const Duration(seconds: 2),
+        // Lift the message above the answer buttons so it never blocks them.
+        margin: const EdgeInsets.fromLTRB(16, 0, 16, 96),
         content: Row(
           children: [
             Icon(achievement.icon, color: Colors.amber),
