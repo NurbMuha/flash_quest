@@ -29,9 +29,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Future<void> _loadNickname() async {
-    final saved = await _secureStorage.loadNickname();
-    if (saved != null && mounted) {
-      setState(() => _nickname = saved);
+    try {
+      final saved = await _secureStorage.loadNickname();
+      if (saved != null && mounted) {
+        setState(() => _nickname = saved);
+      }
+    } catch (_) {
+      // Keychain not available (e.g. in tests): keep the default name.
     }
   }
 
