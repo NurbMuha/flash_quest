@@ -27,7 +27,9 @@ class LibraryProvider extends ChangeNotifier {
   List<Deck> _decks;
 
   String? _downloadingDeckId;
-  String? _downloadError;
+
+  /// Last download error, remembered per deck id.
+  final Map<String, String> _downloadErrors = {};
 
   /// Favorites first, then alphabetical order.
   List<Deck> get decks {
@@ -39,7 +41,7 @@ class LibraryProvider extends ChangeNotifier {
     return sorted;
   }
 
-  String? get downloadError => _downloadError;
+  String? downloadErrorFor(String deckId) => _downloadErrors[deckId];
 
   bool isDownloading(String deckId) => _downloadingDeckId == deckId;
 
@@ -66,7 +68,7 @@ class LibraryProvider extends ChangeNotifier {
   /// Downloads 10 new cards from the API and adds them to the deck.
   Future<void> downloadCards(String deckId) async {
     _downloadingDeckId = deckId;
-    _downloadError = null;
+    _downloadErrors.remove(deckId);
     notifyListeners();
 
     try {
@@ -81,7 +83,7 @@ class LibraryProvider extends ChangeNotifier {
 
       _replaceDeck(oldDeck.copyWith(cards: [...oldDeck.cards, ...uniqueCards]));
     } on ApiException catch (error) {
-      _downloadError = error.message;
+      _downloadErrors[deckId] = error.message;
     }
 
     _downloadingDeckId = null;
