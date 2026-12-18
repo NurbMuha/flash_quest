@@ -40,29 +40,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Future<void> _editNickname() async {
-    final controller = TextEditingController(text: _nickname);
+    // The dialog owns its controller, so it is disposed only after the
+    // closing animation ends (disposing it here crashed mid-animation).
     final newName = await showDialog<String>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Your nickname'),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          maxLength: 20,
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, controller.text),
-            child: const Text('Save'),
-          ),
-        ],
-      ),
+      builder: (_) => _NicknameDialog(initialName: _nickname),
     );
-    controller.dispose();
 
     final trimmed = newName?.trim() ?? '';
     if (trimmed.isEmpty) return;
@@ -185,6 +168,48 @@ class _ProfileScreenState extends State<ProfileScreen> {
             // context.read: inside a callback we only call a method.
             onChanged: (_) => context.read<ThemeProvider>().toggleTheme(),
           ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Dialog for editing the nickname. Pops with the entered text, or null.
+class _NicknameDialog extends StatefulWidget {
+  const _NicknameDialog({required this.initialName});
+
+  final String initialName;
+
+  @override
+  State<_NicknameDialog> createState() => _NicknameDialogState();
+}
+
+class _NicknameDialogState extends State<_NicknameDialog> {
+  late final _controller = TextEditingController(text: widget.initialName);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Your nickname'),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        maxLength: 20,
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, _controller.text),
+          child: const Text('Save'),
         ),
       ],
     );
