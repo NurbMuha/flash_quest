@@ -14,3 +14,5 @@ linter:
     prefer_final_locals: true
     prefer_single_quotes: true
     avoid_print: true
+    # We prefer the explicit `: _storage = storage` style, it is easier to read.
+    prefer_initializing_formals: false

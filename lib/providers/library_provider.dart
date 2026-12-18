@@ -12,7 +12,7 @@ import '../utils/spaced_repetition.dart';
 /// Every change goes through [_saveAndNotify], which:
 ///  1. saves the decks to disk, and
 ///  2. calls notifyListeners() so every screen that uses
-///     context.watch<LibraryProvider>() rebuilds with the new data.
+///     `context.watch<LibraryProvider>()` rebuilds with the new data.
 class LibraryProvider extends ChangeNotifier {
   LibraryProvider({
     required StorageService storage,
