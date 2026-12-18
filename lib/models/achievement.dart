@@ -66,7 +66,7 @@ const List<Achievement> allAchievements = [
   ),
   Achievement(
     id: 'streak_7',
-    title: 'Unstoppable',
+    title: 'Week Warrior',
     description: 'Study 7 days in a row',
     icon: Icons.bolt,
     goal: AchievementGoal.streak,
